@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tugas IPA Kelompok 1 – Kelas 7C</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --space-black: #01020a;
+    --deep-blue: #050d2e;
+    --star-white: #e8f4ff;
+    --nebula-purple: #6a0dad;
+    --nebula-pink: #c0117f;
+    --solar-gold: #ffd447;
+    --mercury-brown: #b5a391;
+    --venus-amber: #e8a838;
+    --earth-blue: #3d9be9;
+    --earth-green: #2d8c4e;
+    --mars-red: #c1440e;
+    --glow-cyan: #00e5ff;
+    --glow-purple: #be4bdb;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Exo 2', sans-serif;
+    background: var(--space-black);
+    color: var(--star-white);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ========== STARS BACKGROUND ========== */
+  #stars-bg {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--dur, 3s) infinite alternate ease-in-out;
+    opacity: var(--op, 0.7);
+  }
+
+  @keyframes twinkle {
+    from { opacity: var(--op, 0.7); transform: scale(1); }
+    to   { opacity: 0.15; transform: scale(0.5); }
+  }
+
+  /* ========== NAVIGATION ========== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(1,2,10,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(0,229,255,0.15);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .nav-logo {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--solar-gold);
+    letter-spacing: 0.1em;
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex; gap: 0.25rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    display: flex; align-items: center; gap: 0.4rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 6px;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    color: rgba(232,244,255,0.7);
+    transition: all 0.25s;
+    border: 1px solid transparent;
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: var(--glow-cyan);
+    border-color: rgba(0,229,255,0.3);
+    background: rgba(0,229,255,0.08);
+    text-shadow: 0 0 12px var(--glow-cyan);
+  }
+
+  .nav-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+  }
+
+  /* ========== SECTIONS ========== */
+  section {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    padding: 80px 0 60px;
+  }
+
+  /* ========== HERO ========== */
+  #home {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 2rem 60px;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(106,13,173,0.18) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 40% at 70% 70%, rgba(192,17,127,0.1) 0%, transparent 60%);
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(0,229,255,0.1);
+    border: 1px solid rgba(0,229,255,0.35);
+    border-radius: 100px;
+    padding: 0.35rem 1.2rem;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--glow-cyan);
+    text-transform: uppercase;
+    margin-bottom: 1.8rem;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(2rem, 6vw, 5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #ffd447 0%, #ff8c42 40%, #ff4fa3 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: fadeDown 0.8s 0.15s ease both;
+    margin-bottom: 0.4rem;
+  }
+
+  .hero-subtitle {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(0.9rem, 2.5vw, 1.5rem);
+    font-weight: 400;
+    color: rgba(232,244,255,0.55);
+    letter-spacing: 0.2em;
+    margin-bottom: 2rem;
+    animation: fadeDown 0.8s 0.25s ease both;
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: rgba(232,244,255,0.7);
+    max-width: 600px;
+    margin-bottom: 3rem;
+    animation: fadeDown 0.8s 0.35s ease both;
+    font-weight: 300;
+  }
+
+  /* Solar System Animation */
+  .solar-display {
+    position: relative;
+    width: 340px; height: 340px;
+    margin: 0 auto 3rem;
+    animation: fadeDown 1s 0.2s ease both;
+  }
+
+  .sun-core {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70px; height: 70px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff7a1, #ffd447 40%, #ff8c00 80%);
+    box-shadow: 0 0 30px 10px rgba(255,200,0,0.6),
+                0 0 70px 20px rgba(255,140,0,0.4),
+                0 0 120px 40px rgba(255,100,0,0.2);
+    animation: sunPulse 3s ease-in-out infinite;
+  }
+
+  @keyframes sunPulse {
+    0%,100% { box-shadow: 0 0 30px 10px rgba(255,200,0,0.6), 0 0 70px 20px rgba(255,140,0,0.4); }
+    50%      { box-shadow: 0 0 40px 18px rgba(255,220,0,0.8), 0 0 90px 30px rgba(255,160,0,0.5); }
+  }
+
+  .orbit-ring {
+    position: absolute;
+    top: 50%; left: 50%;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.08);
+    transform: translate(-50%, -50%);
+  }
+
+  .planet-orbit {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    animation: orbitSpin linear infinite;
+  }
+
+  .planet-dot {
+    position: absolute;
+    border-radius: 50%;
+    top: 0; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  /* Mercury orbit */
+  .orbit-1 { width: 110px; height: 110px; }
+  .planet-orbit-1 { width: 110px; height: 110px; animation-duration: 6s; }
+  .planet-dot-1 { width: 11px; height: 11px; background: radial-gradient(circle, #d4c5b8, #8b7d71); box-shadow: 0 0 6px rgba(181,163,145,0.6); }
+
+  /* Venus orbit */
+  .orbit-2 { width: 160px; height: 160px; }
+  .planet-orbit-2 { width: 160px; height: 160px; animation-duration: 10s; }
+  .planet-dot-2 { width: 14px; height: 14px; background: radial-gradient(circle, #f5d06a, #e8a838); box-shadow: 0 0 8px rgba(232,168,56,0.7); }
+
+  /* Earth orbit */
+  .orbit-3 { width: 215px; height: 215px; }
+  .planet-orbit-3 { width: 215px; height: 215px; animation-duration: 16s; }
+  .planet-dot-3 { width: 15px; height: 15px; background: radial-gradient(circle at 35% 35%, #5fb8ff, #3d9be9 50%, #2d8c4e); box-shadow: 0 0 10px rgba(61,155,233,0.7); }
+
+  /* Mars orbit */
+  .orbit-4 { width: 275px; height: 275px; }
+  .planet-orbit-4 { width: 275px; height: 275px; animation-duration: 25s; }
+  .planet-dot-4 { width: 13px; height: 13px; background: radial-gradient(circle, #e8603a, #c1440e); box-shadow: 0 0 8px rgba(193,68,14,0.7); }
+
+  @keyframes orbitSpin {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to   { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+
+  /* Planet Cards on Home */
+  .planet-nav-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    max-width: 900px;
+    width: 100%;
+    animation: fadeUp 0.8s 0.5s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .pnc {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: block;
+  }
+
+  .pnc:hover {
+    transform: translateY(-6px);
+    border-color: var(--pnc-color);
+    background: rgba(255,255,255,0.06);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5), 0 0 20px var(--pnc-glow);
+  }
+
+  .pnc-icon {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    margin: 0 auto 0.8rem;
+  }
+
+  .pnc h3 {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--pnc-color);
+    margin-bottom: 0.3rem;
+  }
+
+  .pnc p {
+    font-size: 0.7rem;
+    color: rgba(232,244,255,0.5);
+    font-weight: 300;
+  }
+
+  /* ========== SECTION HEADER ========== */
+  .section-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .planet-section-header {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .planet-icon-large {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    box-shadow: 0 0 40px var(--planet-glow);
+  }
+
+  .planet-section-header h2 {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 900;
+    letter-spacing: -0.01em;
+    color: var(--planet-color);
+    text-shadow: 0 0 30px var(--planet-glow);
+    margin-bottom: 0.4rem;
+  }
+
+  .planet-section-header .latin {
+    font-style: italic;
+    font-weight: 300;
+    font-size: 1.1rem;
+    color: rgba(232,244,255,0.45);
+    letter-spacing: 0.05em;
+  }
+
+  .planet-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 100px;
+    padding: 0.2rem 0.8rem;
+    font-size: 0.65rem;
+    font-family: 'Orbitron', monospace;
+    letter-spacing: 0.1em;
+    color: var(--planet-color);
+    margin-top: 0.6rem;
+  }
+
+  /* ========== STATS GRID ========== */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .stat-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 14px;
+    padding: 1.2rem 1rem;
+    text-align: center;
+    transition: border-color 0.3s;
+  }
+
+  .stat-card:hover {
+    border-color: var(--planet-color);
+  }
+
+  .stat-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+
+  .stat-value {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--planet-color);
+    margin-bottom: 0.25rem;
+    letter-spacing: 0.05em;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+    color: rgba(232,244,255,0.45);
+    font-weight: 300;
+    letter-spacing: 0.05em;
+  }
+
+  /* ========== INFO BLOCKS ========== */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .info-block {
+    background: rgba(255,255,255,0.025);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-left: 3px solid var(--planet-color);
+    border-radius: 0 14px 14px 0;
+    padding: 1.5rem;
+  }
+
+  .info-block h4 {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    color: var(--planet-color);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .info-block p {
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: rgba(232,244,255,0.75);
+    font-weight: 300;
+  }
+
+  .info-block-full {
+    grid-column: 1 / -1;
+  }
+
+  /* ========== FUN FACTS ========== */
+  .fun-facts {
+    background: rgba(255,255,255,0.025);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .fun-facts h4 {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    color: var(--solar-gold);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+
+  .fun-facts ul { list-style: none; }
+
+  .fun-facts li {
+    padding: 0.5rem 0;
+    font-size: 0.9rem;
+    color: rgba(232,244,255,0.75);
+    font-weight: 300;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: flex; gap: 0.75rem; align-items: flex-start;
+    line-height: 1.65;
+  }
+
+  .fun-facts li:last-child { border-bottom: none; }
+
+  .fact-bullet {
+    color: var(--solar-gold);
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  /* ========== SECTION BG ========== */
+  #mercury {
+    background: radial-gradient(ellipse 70% 50% at 30% 50%, rgba(181,163,145,0.07) 0%, transparent 65%);
+  }
+  #venus {
+    background: radial-gradient(ellipse 70% 50% at 70% 50%, rgba(232,168,56,0.07) 0%, transparent 65%);
+  }
+  #earth {
+    background: radial-gradient(ellipse 70% 50% at 30% 50%, rgba(61,155,233,0.08) 0%, transparent 65%);
+  }
+  #mars {
+    background: radial-gradient(ellipse 70% 50% at 70% 50%, rgba(193,68,14,0.08) 0%, transparent 65%);
+  }
+
+  /* ========== MEMBERS SECTION ========== */
+  #anggota {
+    background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(106,13,173,0.1) 0%, transparent 70%);
+  }
+
+  .members-title {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .members-title h2 {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+    font-weight: 900;
+    background: linear-gradient(135deg, #ffd447, #ff8c42);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+  }
+
+  .members-title p {
+    color: rgba(232,244,255,0.45);
+    font-size: 0.9rem;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+  }
+
+  .members-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    max-width: 900px;
+    margin: 0 auto 3rem;
+  }
+
+  .member-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 1.2rem 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.3s;
+  }
+
+  .member-card:hover {
+    border-color: rgba(255,212,71,0.4);
+    background: rgba(255,212,71,0.04);
+    transform: translateX(4px);
+  }
+
+  .member-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--av-color1), var(--av-color2));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+  }
+
+  .member-info strong {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--star-white);
+    margin-bottom: 0.2rem;
+  }
+
+  .member-info span {
+    font-size: 0.7rem;
+    color: rgba(232,244,255,0.4);
+    font-weight: 300;
+    letter-spacing: 0.05em;
+  }
+
+  .creator-card {
+    max-width: 400px;
+    margin: 0 auto;
+    background: rgba(0,229,255,0.04);
+    border: 1px solid rgba(0,229,255,0.25);
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    text-align: center;
+  }
+
+  .creator-badge {
+    display: inline-block;
+    background: rgba(0,229,255,0.1);
+    border: 1px solid rgba(0,229,255,0.3);
+    border-radius: 100px;
+    padding: 0.25rem 1rem;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--glow-cyan);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+
+  .creator-card h3 {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--glow-cyan);
+    text-shadow: 0 0 20px rgba(0,229,255,0.4);
+    margin-bottom: 0.25rem;
+  }
+
+  .creator-card p {
+    font-size: 0.8rem;
+    color: rgba(232,244,255,0.45);
+    font-weight: 300;
+  }
+
+  /* ========== FOOTER ========== */
+  footer {
+    position: relative; z-index: 1;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 2rem;
+    text-align: center;
+    color: rgba(232,244,255,0.3);
+    font-size: 0.75rem;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+  }
+
+  footer span { color: var(--solar-gold); }
+
+  /* ========== COMPARISON TABLE ========== */
+  .comparison-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.07);
+    margin-bottom: 2rem;
+  }
+
+  .comparison-table th {
+    background: rgba(255,255,255,0.06);
+    padding: 1rem 1.2rem;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+    text-align: left;
+    color: var(--solar-gold);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .comparison-table td {
+    padding: 0.8rem 1.2rem;
+    font-size: 0.82rem;
+    color: rgba(232,244,255,0.75);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  .comparison-table tr:last-child td { border-bottom: none; }
+  .comparison-table tr:hover td { background: rgba(255,255,255,0.03); }
+
+  .comparison-table td:first-child {
+    font-weight: 600;
+    color: var(--planet-color);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+  }
+
+  /* ========== VISUAL PLANET DISPLAY ========== */
+  .planet-visual-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 2rem 0;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .planet-visual-large {
+    width: 150px; height: 150px;
+    border-radius: 50%;
+    animation: planetFloat 4s ease-in-out infinite;
+    box-shadow: 0 0 60px var(--planet-glow), 0 0 120px rgba(0,0,0,0.8);
+    position: relative;
+  }
+
+  @keyframes planetFloat {
+    0%,100% { transform: translateY(0) rotate(0deg); }
+    50%      { transform: translateY(-12px) rotate(3deg); }
+  }
+
+  .planet-visual-info {
+    max-width: 400px;
+  }
+
+  .planet-visual-info h3 {
+    font-family: 'Orbitron', monospace;
+    font-size: 1rem;
+    color: var(--planet-color);
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.08em;
+  }
+
+  .planet-visual-info p {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: rgba(232,244,255,0.7);
+    font-weight: 300;
+  }
+
+  /* ========== BACK TO TOP / NAV ARROWS ========== */
+  .section-nav {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 2rem;
+    gap: 0.75rem;
+  }
+
+  .btn-nav {
+    padding: 0.6rem 1.4rem;
+    border-radius: 8px;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.12);
+    color: rgba(232,244,255,0.6);
+    background: rgba(255,255,255,0.03);
+    transition: all 0.25s;
+  }
+
+  .btn-nav:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,255,255,0.25);
+    color: var(--star-white);
+  }
+
+  .btn-nav.primary {
+    border-color: var(--planet-color);
+    color: var(--planet-color);
+    background: rgba(255,255,255,0.03);
+  }
+
+  .btn-nav.primary:hover {
+    background: rgba(255,255,255,0.06);
+    box-shadow: 0 0 16px var(--planet-glow);
+  }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 768px) {
+    .planet-nav-cards { grid-template-columns: repeat(2, 1fr); }
+    .info-grid { grid-template-columns: 1fr; }
+    .planet-section-header { flex-direction: column; text-align: center; }
+    .planet-visual-wrap { flex-direction: column; }
+    .nav-links { display: none; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .members-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ========== DIVIDER ========== */
+  .glow-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--planet-color), transparent);
+    margin: 2rem 0;
+    opacity: 0.4;
+  }
+
+  /* ========== LAYERED CARD ========== */
+  .feature-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .feature-card h4 {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    color: var(--planet-color);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .feature-card p {
+    font-size: 0.88rem;
+    line-height: 1.8;
+    color: rgba(232,244,255,0.72);
+    font-weight: 300;
+  }
+
+  .feature-card p + p { margin-top: 0.8rem; }
+</style>
+</head>
+<body>
+
+<!-- Stars Background -->
+<div id="stars-bg"></div>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-logo">Tugas IPA<br>Kelompok 1 · Kelas 7C</div>
+  <ul class="nav-links">
+    <li><a href="#home" class="active"><span class="nav-dot" style="background:#ffd447"></span>Beranda</a></li>
+    <li><a href="#mercury"><span class="nav-dot" style="background:#b5a391"></span>Merkurius</a></li>
+    <li><a href="#venus"><span class="nav-dot" style="background:#e8a838"></span>Venus</a></li>
+    <li><a href="#earth"><span class="nav-dot" style="background:#3d9be9"></span>Bumi</a></li>
+    <li><a href="#mars"><span class="nav-dot" style="background:#c1440e"></span>Mars</a></li>
+    <li><a href="#anggota"><span class="nav-dot" style="background:#be4bdb"></span>Anggota</a></li>
+  </ul>
+</nav>
+
+<!-- ============================================================ -->
+<!-- HERO / HOME -->
+<!-- ============================================================ -->
+<section id="home">
+  <div class="hero-badge">✦ Ilmu Pengetahuan Alam · Planet Dalam</div>
+  <h1 class="hero-title">Tata Surya</h1>
+  <p class="hero-subtitle">Planet Dalam · Inner Planets</p>
+
+  <!-- Solar System Animation -->
+  <div class="solar-display">
+    <div class="orbit-ring" style="width:110px;height:110px"></div>
+    <div class="orbit-ring" style="width:160px;height:160px"></div>
+    <div class="orbit-ring" style="width:215px;height:215px"></div>
+    <div class="orbit-ring" style="width:275px;height:275px"></div>
+    <div class="sun-core"></div>
+    <div class="planet-orbit planet-orbit-1"><div class="planet-dot planet-dot-1"></div></div>
+    <div class="planet-orbit planet-orbit-2"><div class="planet-dot planet-dot-2"></div></div>
+    <div class="planet-orbit planet-orbit-3"><div class="planet-dot planet-dot-3"></div></div>
+    <div class="planet-orbit planet-orbit-4"><div class="planet-dot planet-dot-4"></div></div>
+  </div>
+
+  <p class="hero-desc">
+    Planet dalam (inner planets) adalah empat planet yang terletak di antara Matahari dan Sabuk Asteroid.
+    Mereka memiliki permukaan berbatu yang padat dan ukuran yang relatif kecil dibandingkan planet luar.
+    Pelajari lebih lanjut tentang Merkurius, Venus, Bumi, dan Mars di bawah ini.
+  </p>
+
+  <!-- Planet Nav Cards -->
+  <div class="planet-nav-cards">
+    <a href="#mercury" class="pnc" style="--pnc-color:#b5a391;--pnc-glow:rgba(181,163,145,0.3)">
+      <div class="pnc-icon" style="background:radial-gradient(circle, #d4c5b8, #8b7d71);box-shadow:0 0 20px rgba(181,163,145,0.5)"></div>
+      <h3>Merkurius</h3>
+      <p>Planet terdekat Matahari</p>
+    </a>
+    <a href="#venus" class="pnc" style="--pnc-color:#e8a838;--pnc-glow:rgba(232,168,56,0.3)">
+      <div class="pnc-icon" style="background:radial-gradient(circle, #f5d06a, #e8a838);box-shadow:0 0 20px rgba(232,168,56,0.5)"></div>
+      <h3>Venus</h3>
+      <p>Planet terpanas di tata surya</p>
+    </a>
+    <a href="#earth" class="pnc" style="--pnc-color:#3d9be9;--pnc-glow:rgba(61,155,233,0.3)">
+      <div class="pnc-icon" style="background:radial-gradient(circle at 35% 35%, #5fb8ff, #3d9be9 50%, #2d8c4e);box-shadow:0 0 20px rgba(61,155,233,0.5)"></div>
+      <h3>Bumi</h3>
+      <p>Satu-satunya planet berpenghuni</p>
+    </a>
+    <a href="#mars" class="pnc" style="--pnc-color:#c1440e;--pnc-glow:rgba(193,68,14,0.3)">
+      <div class="pnc-icon" style="background:radial-gradient(circle, #e8603a, #c1440e);box-shadow:0 0 20px rgba(193,68,14,0.5)"></div>
+      <h3>Mars</h3>
+      <p>Planet Merah si tanah berdebu</p>
+    </a>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- MERKURIUS -->
+<!-- ============================================================ -->
+<section id="mercury" style="--planet-color:#b5a391;--planet-glow:rgba(181,163,145,0.5)">
+  <div class="section-inner">
+
+    <div class="planet-section-header">
+      <div class="planet-icon-large" style="background:radial-gradient(circle at 35% 30%, #e0d5cc, #8b7d71 60%, #5c5249);"></div>
+      <div>
+        <h2>Merkurius</h2>
+        <p class="latin">Mercury · Planet Pertama</p>
+        <span class="planet-tag">☿ JARAK MATAHARI: ~57,9 JUTA KM</span>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">📏</div>
+        <div class="stat-value">4.879 km</div>
+        <div class="stat-label">Diameter</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🌡️</div>
+        <div class="stat-value">–180°C / +430°C</div>
+        <div class="stat-label">Suhu Permukaan</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🌍</div>
+        <div class="stat-value">0,055 M⊕</div>
+        <div class="stat-label">Massa (relatif Bumi)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⏱️</div>
+        <div class="stat-value">88 hari</div>
+        <div class="stat-label">Periode Orbit</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🔄</div>
+        <div class="stat-value">58,6 hari</div>
+        <div class="stat-label">Rotasi (satu hari)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🛰️</div>
+        <div class="stat-value">0 bulan</div>
+        <div class="stat-label">Satelit Alami</div>
+      </div>
+    </div>
+
+    <div class="planet-visual-wrap">
+      <div class="planet-visual-large" style="background:radial-gradient(circle at 30% 30%, #e0d5cc, #b5a391 45%, #6b5f57 80%);--planet-glow:rgba(181,163,145,0.5)"></div>
+      <div class="planet-visual-info">
+        <h3 style="--planet-color:#b5a391">Gambaran Umum</h3>
+        <p>Merkurius adalah planet terkecil sekaligus terdekat dengan Matahari dalam tata surya kita. Ukurannya hanya sedikit lebih besar dari Bulan milik Bumi, dengan diameter sekitar 4.879 km. Karena jaraknya yang sangat dekat dengan Matahari, Merkurius bergerak dengan sangat cepat di orbitnya.</p>
+        <p>Permukaannya dipenuhi kawah-kawah akibat tumbukan meteor selama miliaran tahun, mirip seperti permukaan Bulan. Warna Merkurius cenderung abu-abu kecokelatan karena permukaan berbatunya yang kaya akan unsur besi dan magnesium.</p>
+      </div>
+    </div>
+
+    <div class="glow-divider"></div>
+
+    <div class="info-grid">
+      <div class="info-block">
+        <h4>🌡️ Suhu Ekstrem</h4>
+        <p>Merkurius memiliki perbedaan suhu yang sangat ekstrem. Siang hari suhunya bisa mencapai +430°C, cukup untuk melelehkan timah. Namun saat malam, suhunya turun drastis hingga –180°C karena tidak adanya atmosfer yang dapat menyimpan panas.</p>
+      </div>
+      <div class="info-block">
+        <h4>🌌 Atmosfer Tipis</h4>
+        <p>Merkurius hampir tidak memiliki atmosfer. Lapisan gas tipis di sekitarnya disebut eksosfer, tersusun dari oksigen, natrium, hidrogen, helium, dan kalium. Tanpa atmosfer yang cukup, tidak ada tekanan udara dan tidak ada perlindungan dari radiasi Matahari maupun meteor.</p>
+      </div>
+      <div class="info-block">
+        <h4>🔴 Inti Besar</h4>
+        <p>Meski kecil, Merkurius memiliki inti besi yang sangat besar — sekitar 85% dari jari-jari planetnya. Ini menjadikan Merkurius sebagai planet dengan inti besi terbesar secara proporsional di seluruh tata surya. Inti ini sebagian masih dalam kondisi cair.</p>
+      </div>
+      <div class="info-block">
+        <h4>🌑 Rotasi Unik</h4>
+        <p>Merkurius berotasi sangat lambat. Satu hari di Merkurius (satu rotasi penuh) berlangsung sekitar 58,6 hari Bumi. Tetapi satu tahun Merkurius hanya 88 hari Bumi, artinya dalam satu tahun Merkurius hanya terdapat kurang dari 2 hari Merkurius!</p>
+      </div>
+      <div class="info-block info-block-full">
+        <h4>🏔️ Permukaan & Topografi</h4>
+        <p>Permukaan Merkurius penuh dengan kawah tubrukan, dataran datar (plains), tebing panjang yang disebut rupes, dan lembah. Kawah terbesar yang diketahui adalah Caloris Basin dengan diameter sekitar 1.550 km. Kawah ini terbentuk akibat tumbukan asteroid besar miliaran tahun lalu, yang mengirimkan gelombang kejut ke seluruh planet hingga membentuk medan bergelombang di sisi berlawanan.</p>
+      </div>
+    </div>
+
+    <div class="fun-facts">
+      <h4>⭐ Fakta Menarik Merkurius</h4>
+      <ul>
+        <li><span class="fact-bullet">◆</span>Merkurius adalah planet paling kecil di tata surya, bahkan lebih kecil dari beberapa bulan planet lain seperti Ganymede (bulan Jupiter) dan Titan (bulan Saturnus).</li>
+        <li><span class="fact-bullet">◆</span>Meskipun paling dekat dengan Matahari, Merkurius BUKAN planet terpanas — Venus jauh lebih panas karena efek rumah kaca yang ekstrem.</li>
+        <li><span class="fact-bullet">◆</span>Merkurius telah dieksplorasi oleh wahana Mariner 10 (1974–1975) dan MESSENGER (2004–2015).</li>
+        <li><span class="fact-bullet">◆</span>Di Merkurius, Matahari terlihat dua kali lebih besar dibanding dari Bumi karena jarak yang jauh lebih dekat.</li>
+        <li><span class="fact-bullet">◆</span>Es air ditemukan di kawah-kawah di kutub Merkurius yang tidak pernah terpapar sinar Matahari langsung.</li>
+      </ul>
+    </div>
+
+    <div class="section-nav">
+      <a href="#home" class="btn-nav">↑ Beranda</a>
+      <a href="#venus" class="btn-nav primary">Venus →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- VENUS -->
+<!-- ============================================================ -->
+<section id="venus" style="--planet-color:#e8a838;--planet-glow:rgba(232,168,56,0.5)">
+  <div class="section-inner">
+
+    <div class="planet-section-header">
+      <div class="planet-icon-large" style="background:radial-gradient(circle at 30% 28%, #f7e08a, #e8a838 55%, #b57a22);"></div>
+      <div>
+        <h2>Venus</h2>
+        <p class="latin">Venus · Planet Kedua</p>
+        <span class="planet-tag">♀ JARAK MATAHARI: ~108,2 JUTA KM</span>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">📏</div>
+        <div class="stat-value">12.104 km</div>
+        <div class="stat-label">Diameter</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🌡️</div>
+        <div class="stat-value">~465°C</div>
+        <div class="stat-label">Suhu Rata-Rata</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🌍</div>
+        <div class="stat-value">0,815 M⊕</div>
+        <div class="stat-label">Massa (relatif Bumi)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⏱️</div>
+        <div class="stat-value">225 hari</div>
+        <div class="stat-label">Periode Orbit</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🔄</div>
+        <div class="stat-value">243 hari</div>
+        <div class="stat-label">Rotasi (satu hari)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🛰️</div>
+        <div class="stat-value">0 bulan</div>
+        <div class="stat-label">Satelit Alami</div>
+      </div>
+    </div>
+
+    <div class="planet-visual-wrap">
+      <div class="planet-visual-large" style="background:radial-gradient(circle at 30% 30%, #f7e08a, #e8a838 50%, #a07020 85%);--planet-glow:rgba(232,168,56,0.5)"></div>
+      <div class="planet-visual-info">
+        <h3 style="--planet-color:#e8a838">Gambaran Umum</h3>
+        <p>Venus sering disebut sebagai "saudara kembar" Bumi karena ukuran dan massanya yang sangat mirip. Namun kondisi di permukaannya sangat berbeda — dan jauh lebih ekstrem. Venus adalah planet terpanas di tata surya, bahkan lebih panas dari Merkurius yang lebih dekat ke Matahari.</p>
+        <p>Venus terlihat sangat cerah di langit malam karena permukaannya yang tertutup awan tebal berwarna kekuningan yang memantulkan sinar Matahari dengan sangat baik. Venus bisa dilihat dengan mata telanjang sebagai "bintang" paling terang di langit.</p>
+      </div>
+    </div>
+
+    <div class="glow-divider"></div>
+
+    <div class="info-grid">
+      <div class="info-block">
+        <h4>🔥 Efek Rumah Kaca Ekstrem</h4>
+        <p>Atmosfer Venus terdiri dari 96% karbon dioksida (CO₂). Gas ini memerangkap panas dari Matahari dan tidak membiarkannya keluar — menciptakan efek rumah kaca yang sangat dahsyat. Inilah mengapa suhu Venus mencapai 465°C secara konsisten, baik siang maupun malam, di kutub maupun khatulistiwa.</p>
+      </div>
+      <div class="info-block">
+        <h4>☁️ Awan Asam Sulfat</h4>
+        <p>Venus tertutup awan tebal yang terbuat dari tetesan asam sulfat (H₂SO₄). Awan ini terletak pada ketinggian 45–70 km di atas permukaan dan membuat planet ini sangat cerah. Di permukaan, tekanan atmosfernya sekitar 90 kali lipat tekanan atmosfer Bumi — setara dengan tekanan di kedalaman 900 meter di lautan!</p>
+      </div>
+      <div class="info-block">
+        <h4>🌀 Rotasi Terbalik</h4>
+        <p>Venus berotasi dari timur ke barat — berlawanan dengan arah rotasi kebanyakan planet lain di tata surya (termasuk Bumi). Ini artinya di Venus, Matahari terbit dari barat dan terbenam di timur. Para ilmuwan menduga hal ini terjadi akibat tabrakan dahsyat dengan benda besar di masa lalu atau interaksi gravitasi.</p>
+      </div>
+      <div class="info-block">
+        <h4>🌋 Aktivitas Vulkanik</h4>
+        <p>Permukaan Venus dipenuhi gunung berapi — lebih banyak dari planet mana pun di tata surya. Terdapat lebih dari 1.600 gunung berapi besar dan ribuan gunung berapi kecil. Bukti terbaru dari wahana antariksa menunjukkan bahwa beberapa gunung berapi mungkin masih aktif hingga saat ini, meskipun belum terkonfirmasi sepenuhnya.</p>
+      </div>
+      <div class="info-block info-block-full">
+        <h4>🌐 Eksplorasi Venus</h4>
+        <p>Venus telah menjadi tujuan banyak misi luar angkasa. Program Venera dari Uni Soviet berhasil mendaratkan beberapa wahana di permukaan Venus antara tahun 1970–1982 — menjadikannya satu-satunya wahana yang berhasil mendarat di permukaan Venus. Namun, wahana-wahana ini hanya bisa bertahan beberapa jam sebelum hancur oleh panas dan tekanan ekstrem. Wahana Magellan dari NASA (1990–1994) berhasil memetakan hampir seluruh permukaan Venus menggunakan radar.</p>
+      </div>
+    </div>
+
+    <div class="fun-facts">
+      <h4>⭐ Fakta Menarik Venus</h4>
+      <ul>
+        <li><span class="fact-bullet">◆</span>Venus adalah objek paling terang ketiga di langit Bumi setelah Matahari dan Bulan, sehingga sering disebut "Bintang Fajar" atau "Bintang Senja".</li>
+        <li><span class="fact-bullet">◆</span>Satu hari di Venus (243 hari Bumi) lebih lama dari satu tahun Venus (225 hari Bumi)!</li>
+        <li><span class="fact-bullet">◆</span>Permukaan Venus memiliki dataran luas, pegunungan tinggi, dan lembah panjang. Pegunungan Maxwell Montes setinggi 11 km, lebih tinggi dari Everest.</li>
+        <li><span class="fact-bullet">◆</span>Tidak seperti planet lain, Venus dan Merkurius tidak memiliki bulan (satelit alami).</li>
+        <li><span class="fact-bullet">◆</span>NASA dan ESA sedang merencanakan misi baru ke Venus dalam dekade 2030-an untuk menyelidiki apakah planet ini pernah memiliki lautan di masa lalu.</li>
+      </ul>
+    </div>
+
+    <div class="section-nav">
+      <a href="#mercury" class="btn-nav">← Merkurius</a>
+      <a href="#earth" class="btn-nav primary">Bumi →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- BUMI -->
+<!-- ============================================================ -->
+<section id="earth" style="--planet-color:#3d9be9;--planet-glow:rgba(61,155,233,0.5)">
+  <div class="section-inner">
+
+    <div class="planet-section-header">
+      <div class="planet-icon-large" style="background:radial-gradient(circle at 35% 30%, #7ecef5, #3d9be9 45%, #2d8c4e 75%);"></div>
+      <div>
+        <h2>Bumi</h2>
+        <p class="latin">Earth · Planet Ketiga</p>
+        <span class="planet-tag">🌍 JARAK MATAHARI: ~149,6 JUTA KM</span>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">📏</div>
+        <div class="stat-value">12.742 km</div>
+        <div class="stat-label">Diameter</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🌡️</div>
+        <div class="stat-value">~15°C</div>
+        <div class="stat-label">Suhu Rata-Rata</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🌍</div>
+        <div class="stat-value">1,0 M⊕</div>
+        <div class="stat-label">Massa (referensi)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⏱️</div>
+        <div class="stat-value">365,25 hari</div>
+        <div class="stat-label">Periode Orbit</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🔄</div>
+        <div class="stat-value">23 jam 56 menit</div>
+        <div class="stat-label">Rotasi (satu hari)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🛰️</div>
+        <div class="stat-value">1 bulan (Bulan)</div>
+        <div class="stat-label">Satelit Alami</div>
+      </div>
+    </div>
+
+    <div class="planet-visual-wrap">
+      <div class="planet-visual-large" style="background:radial-gradient(circle at 30% 28%, #7ecef5, #3d9be9 35%, #1a6fba 60%, #2d8c4e 80%);--planet-glow:rgba(61,155,233,0.5)"></div>
+      <div class="planet-visual-info">
+        <h3 style="--planet-color:#3d9be9">Gambaran Umum</h3>
+        <p>Bumi adalah satu-satunya planet yang diketahui dapat mendukung kehidupan. Letaknya berada di "zona layak huni" Matahari — tidak terlalu panas dan tidak terlalu dingin. Sekitar 71% permukaan Bumi tertutup air cair, menjadikannya terlihat biru dari luar angkasa.</p>
+        <p>Bumi memiliki atmosfer yang kaya oksigen, medan magnet yang melindungi dari radiasi berbahaya, dan ekosistem yang luar biasa beragam. Planet kita ini terbentuk sekitar 4,5 miliar tahun lalu dari awan gas dan debu kosmik.</p>
+      </div>
+    </div>
+
+    <div class="glow-divider"></div>
+
+    <div class="info-grid">
+      <div class="info-block">
+        <h4>🌊 Lautan & Air</h4>
+        <p>Bumi adalah satu-satunya planet di tata surya yang memiliki air cair dalam jumlah besar di permukaannya. Total luas samudra mencapai sekitar 361 juta km². Air ini berperan sangat penting dalam mengatur suhu global, mendukung kehidupan, dan membentuk iklim Bumi melalui siklus hidrologi.</p>
+      </div>
+      <div class="info-block">
+        <h4>🌬️ Atmosfer Pelindung</h4>
+        <p>Atmosfer Bumi terdiri dari nitrogen (78%), oksigen (21%), dan gas lain termasuk argon dan karbon dioksida. Lapisan ozon di stratosfer melindungi makhluk hidup dari sinar ultraviolet berbahaya. Atmosfer juga mencegah perbedaan suhu ekstrem antara siang dan malam seperti yang terjadi di Merkurius.</p>
+      </div>
+      <div class="info-block">
+        <h4>🔮 Medan Magnet</h4>
+        <p>Bumi memiliki medan magnet yang kuat, dihasilkan oleh inti besi cair yang berputar di dalam planet. Medan magnet ini membentuk magnetosfer yang membelokkan partikel bermuatan dari angin surya, melindungi atmosfer dan kehidupan di permukaan dari radiasi berbahaya.</p>
+      </div>
+      <div class="info-block">
+        <h4>🌙 Bulan</h4>
+        <p>Bulan adalah satelit alami Bumi dengan diameter 3.474 km. Bulan memiliki pengaruh besar terhadap Bumi — menyebabkan pasang surut laut dan menstabilkan kemiringan sumbu rotasi Bumi. Tanpa Bulan, iklim Bumi akan jauh lebih tidak stabil. Bulan adalah satu-satunya benda langit selain Bumi yang pernah dikunjungi manusia.</p>
+      </div>
+      <div class="info-block info-block-full">
+        <h4>🧬 Kehidupan di Bumi</h4>
+        <p>Bumi adalah satu-satunya tempat di alam semesta yang terbukti memiliki kehidupan. Kehidupan di Bumi diperkirakan muncul sekitar 3,7 miliar tahun lalu, dimulai dari organisme bersel satu. Sekarang, Bumi memiliki keanekaragaman hayati yang luar biasa — lebih dari 8 juta spesies yang telah teridentifikasi, mulai dari bakteri mikroskopis hingga paus biru yang panjangnya mencapai 30 meter. Kombinasi air, atmosfer yang tepat, suhu yang nyaman, dan sumber energi dari Matahari menjadikan Bumi tempat yang sempurna bagi kehidupan.</p>
+      </div>
+    </div>
+
+    <div class="fun-facts">
+      <h4>⭐ Fakta Menarik Bumi</h4>
+      <ul>
+        <li><span class="fact-bullet">◆</span>Bumi tidak berbentuk bulat sempurna, melainkan sedikit pepat di kutub dan lebih lebar di khatulistiwa — disebut oblate spheroid.</li>
+        <li><span class="fact-bullet">◆</span>Bumi memiliki 5 lapisan utama: kerak, mantel, inti luar (cair), dan inti dalam (padat). Suhu di inti dalam bisa mencapai 5.400°C!</li>
+        <li><span class="fact-bullet">◆</span>Lempeng tektonik Bumi terus bergerak sekitar 2–15 cm per tahun, menyebabkan gempa bumi, pembentukan pegunungan, dan pergerakan benua.</li>
+        <li><span class="fact-bullet">◆</span>Dari luar angkasa, Bumi terlihat berwarna biru kehijauan dan disebut "The Blue Marble" (Kelereng Biru) — julukan yang diberikan oleh para astronaut Apollo.</li>
+        <li><span class="fact-bullet">◆</span>Bumi adalah planet terpadat di tata surya dengan kepadatan rata-rata 5,515 g/cm³.</li>
+      </ul>
+    </div>
+
+    <div class="section-nav">
+      <a href="#venus" class="btn-nav">← Venus</a>
+      <a href="#mars" class="btn-nav primary">Mars →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- MARS -->
+<!-- ============================================================ -->
+<section id="mars" style="--planet-color:#c1440e;--planet-glow:rgba(193,68,14,0.5)">
+  <div class="section-inner">
+
+    <div class="planet-section-header">
+      <div class="planet-icon-large" style="background:radial-gradient(circle at 32% 30%, #e8603a, #c1440e 55%, #7a2a06);"></div>
+      <div>
+        <h2>Mars</h2>
+        <p class="latin">Mars · Planet Keempat</p>
+        <span class="planet-tag">♂ JARAK MATAHARI: ~227,9 JUTA KM</span>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">📏</div>
+        <div class="stat-value">6.779 km</div>
+        <div class="stat-label">Diameter</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🌡️</div>
+        <div class="stat-value">–63°C (rata-rata)</div>
+        <div class="stat-label">Suhu Permukaan</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🌍</div>
+        <div class="stat-value">0,107 M⊕</div>
+        <div class="stat-label">Massa (relatif Bumi)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⏱️</div>
+        <div class="stat-value">687 hari</div>
+        <div class="stat-label">Periode Orbit</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🔄</div>
+        <div class="stat-value">24 jam 37 menit</div>
+        <div class="stat-label">Rotasi (satu hari)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🛰️</div>
+        <div class="stat-value">2 bulan</div>
+        <div class="stat-label">Phobos & Deimos</div>
+      </div>
+    </div>
+
+    <div class="planet-visual-wrap">
+      <div class="planet-visual-large" style="background:radial-gradient(circle at 32% 30%, #e8603a, #c1440e 50%, #7a2a06 85%);--planet-glow:rgba(193,68,14,0.5)"></div>
+      <div class="planet-visual-info">
+        <h3 style="--planet-color:#c1440e">Gambaran Umum</h3>
+        <p>Mars, si Planet Merah, adalah planet keempat dari Matahari dan planet terjauh yang termasuk dalam kelompok planet dalam. Warna merahnya yang khas berasal dari oksida besi (karat) yang menutupi permukaan dan atmosfernya yang tipis.</p>
+        <p>Mars adalah planet yang paling banyak diteliti setelah Bumi. Puluhan wahana, rover, dan lander telah dikirim ke Mars untuk mencari tanda-tanda kehidupan lampau dan menilai kemungkinan kolonisasi manusia di masa depan.</p>
+      </div>
+    </div>
+
+    <div class="glow-divider"></div>
+
+    <div class="info-grid">
+      <div class="info-block">
+        <h4>🏔️ Gunung Olympus Mons</h4>
+        <p>Mars memiliki gunung berapi terbesar di seluruh tata surya — Olympus Mons. Tingginya mencapai 21,9 km, hampir tiga kali ketinggian Gunung Everest! Diameternya sekitar 600 km, sebesar seluruh pulau Jawa. Meski sangat besar, Olympus Mons adalah gunung berapi perisai yang terbentuk dari lava yang mengalir perlahan dalam waktu sangat lama.</p>
+      </div>
+      <div class="info-block">
+        <h4>🌋 Valles Marineris</h4>
+        <p>Mars juga memiliki sistem lembah terbesar di tata surya — Valles Marineris. Panjangnya sekitar 4.000 km (hampir selebar Amerika Serikat dari ujung ke ujung), lebarnya hingga 200 km, dan dalamnya mencapai 7 km. Dibandingkan Grand Canyon di Bumi yang panjangnya hanya 446 km, Valles Marineris adalah raksasa kosmik!</p>
+      </div>
+      <div class="info-block">
+        <h4>💧 Jejak Air Purba</h4>
+        <p>Bukti-bukti geologis menunjukkan bahwa Mars pernah memiliki air cair dalam jumlah besar di permukaannya. Terdapat lembah-lembah yang tampak seperti terkikis oleh aliran sungai, delta sungai purba, dan sedimen yang biasanya terbentuk di air. Saat ini, air di Mars hanya ada dalam bentuk es di kutub dan mungkin dalam bentuk air garam bawah tanah.</p>
+      </div>
+      <div class="info-block">
+        <h4>🌪️ Badai Debu Raksasa</h4>
+        <p>Mars terkenal dengan badai debu yang bisa menutupi seluruh planet. Badai ini bisa berlangsung selama berbulan-bulan dan menurunkan suhu secara drastis karena menghalangi sinar Matahari. Badai debu global pertama yang diamati secara langsung oleh rover adalah pada tahun 2018, yang menyebabkan rover Opportunity milik NASA kehilangan daya dan akhirnya tidak dapat beroperasi lagi.</p>
+      </div>
+      <div class="info-block info-block-full">
+        <h4>🚀 Eksplorasi & Masa Depan Mars</h4>
+        <p>Mars telah dikunjungi oleh lebih dari 50 misi, meskipun banyak yang gagal. Beberapa pencapaian penting: Viking 1 dan 2 mendarat pada 1976, Pathfinder dan rover Sojourner pada 1997, kemudian Mars Exploration Rovers Spirit dan Opportunity, lalu rover Curiosity (masih aktif sejak 2012), dan terakhir rover Perseverance yang mendarat pada Februari 2021 bersama helikopter Ingenuity — helikopter pertama yang terbang di planet lain! NASA dan SpaceX sedang merencanakan pengiriman manusia ke Mars dalam dekade 2030–2040an. Mars menjadi kandidat utama koloni manusia di luar Bumi.</p>
+      </div>
+    </div>
+
+    <!-- Comparison Table -->
+    <div class="feature-card" style="--planet-color:#c1440e">
+      <h4>📊 Perbandingan 4 Planet Dalam</h4>
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Planet</th>
+            <th>Diameter</th>
+            <th>Jarak ke Matahari</th>
+            <th>Periode Orbit</th>
+            <th>Suhu Rata-Rata</th>
+            <th>Bulan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="--planet-color:#b5a391">
+            <td>☿ Merkurius</td>
+            <td>4.879 km</td>
+            <td>57,9 juta km</td>
+            <td>88 hari</td>
+            <td>–180 / +430°C</td>
+            <td>0</td>
+          </tr>
+          <tr style="--planet-color:#e8a838">
+            <td>♀ Venus</td>
+            <td>12.104 km</td>
+            <td>108,2 juta km</td>
+            <td>225 hari</td>
+            <td>+465°C</td>
+            <td>0</td>
+          </tr>
+          <tr style="--planet-color:#3d9be9">
+            <td>🌍 Bumi</td>
+            <td>12.742 km</td>
+            <td>149,6 juta km</td>
+            <td>365,25 hari</td>
+            <td>+15°C</td>
+            <td>1</td>
+          </tr>
+          <tr style="--planet-color:#c1440e">
+            <td>♂ Mars</td>
+            <td>6.779 km</td>
+            <td>227,9 juta km</td>
+            <td>687 hari</td>
+            <td>–63°C</td>
+            <td>2</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="fun-facts">
+      <h4>⭐ Fakta Menarik Mars</h4>
+      <ul>
+        <li><span class="fact-bullet">◆</span>Nama "Mars" berasal dari dewa perang Romawi karena warnanya yang merah menyerupai darah.</li>
+        <li><span class="fact-bullet">◆</span>Dua bulan Mars — Phobos dan Deimos — diyakini adalah asteroid yang ditangkap oleh gravitasi Mars.</li>
+        <li><span class="fact-bullet">◆</span>Satu hari di Mars hampir sama dengan satu hari di Bumi (24 jam 37 menit), menjadikannya planet yang paling "ramah" bagi manusia secara ritme waktu.</li>
+        <li><span class="fact-bullet">◆</span>Atmosfer Mars sangat tipis — hanya 1% dari kepadatan atmosfer Bumi — terdiri dari 95% CO₂.</li>
+        <li><span class="fact-bullet">◆</span>Mars memiliki musim seperti Bumi karena kemiringan sumbunya (25,19°) mirip dengan kemiringan Bumi (23,44°).</li>
+      </ul>
+    </div>
+
+    <div class="section-nav">
+      <a href="#earth" class="btn-nav">← Bumi</a>
+      <a href="#anggota" class="btn-nav primary">Anggota →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ANGGOTA KELOMPOK -->
+<!-- ============================================================ -->
+<section id="anggota">
+  <div class="section-inner">
+
+    <div class="members-title">
+      <h2>Anggota Kelompok 1</h2>
+      <p>Kelas 7C · Tugas IPA · Planet Dalam Tata Surya</p>
+    </div>
+
+    <div class="members-grid">
+      <div class="member-card" style="--av-color1:#ffd447;--av-color2:#ff8c42">
+        <div class="member-avatar" style="--av-color1:#ffd447;--av-color2:#ff8c42">H</div>
+        <div class="member-info">
+          <strong>Haikal Rizky Aditya</strong>
+          <span>✦ Pembuat Website</span>
+        </div>
+      </div>
+      <div class="member-card" style="--av-color1:#3d9be9;--av-color2:#2d8c4e">
+        <div class="member-avatar" style="--av-color1:#3d9be9;--av-color2:#1a5fa8">A</div>
+        <div class="member-info">
+          <strong>Ardan Rasendra Sutiko</strong>
+          <span>Anggota Kelompok</span>
+        </div>
+      </div>
+      <div class="member-card">
+        <div class="member-avatar" style="--av-color1:#be4bdb;--av-color2:#6a0dad;background:linear-gradient(135deg,#be4bdb,#6a0dad)">A</div>
+        <div class="member-info">
+          <strong>Azka Putra Falevi</strong>
+          <span>Anggota Kelompok</span>
+        </div>
+      </div>
+      <div class="member-card">
+        <div class="member-avatar" style="background:linear-gradient(135deg,#c1440e,#ff8c42)">D</div>
+        <div class="member-info">
+          <strong>Diva Davit Prananda</strong>
+          <span>Anggota Kelompok</span>
+        </div>
+      </div>
+      <div class="member-card">
+        <div class="member-avatar" style="background:linear-gradient(135deg,#00c9a7,#00e5ff)">Z</div>
+        <div class="member-info">
+          <strong>Zacky Hilmi Falevi</strong>
+          <span>Anggota Kelompok</span>
+        </div>
+      </div>
+      <div class="member-card">
+        <div class="member-avatar" style="background:linear-gradient(135deg,#ff6b9d,#c0117f)">I</div>
+        <div class="member-info">
+          <strong>Indah Priyanti Dewi Utami</strong>
+          <span>Anggota Kelompok</span>
+        </div>
+      </div>
+      <div class="member-card">
+        <div class="member-avatar" style="background:linear-gradient(135deg,#43e97b,#38f9d7)">L</div>
+        <div class="member-info">
+          <strong>Livatul Janah</strong>
+          <span>Anggota Kelompok</span>
+        </div>
+      </div>
+      <div class="member-card">
+        <div class="member-avatar" style="background:linear-gradient(135deg,#e8a838,#ffd447)">N</div>
+        <div class="member-info">
+          <strong>Nafiza Clara Azkayra</strong>
+          <span>Anggota Kelompok</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Creator Highlight -->
+    <div class="creator-card">
+      <span class="creator-badge">⚡ WEB DEVELOPER</span>
+      <h3>Haikal Rizky Aditya</h3>
+      <p>Pembuat & Perancang Website ini</p>
+      <p style="margin-top:0.4rem;font-size:0.75rem;color:rgba(232,244,255,0.3)">Tugas IPA Kelompok 1 · Kelas 7C</p>
+    </div>
+
+    <div class="section-nav">
+      <a href="#mars" class="btn-nav">← Mars</a>
+      <a href="#home" class="btn-nav primary">↑ Kembali ke Atas</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>Tugas IPA · <span>Kelompok 1</span> · Kelas <span>7C</span> · Planet Dalam Tata Surya</p>
+  <p style="margin-top:0.4rem">Dibuat oleh <span>Haikal Rizky Aditya</span> · Merkurius · Venus · Bumi · Mars</p>
+</footer>
+
+<script>
+  // Generate stars
+  const bg = document.getElementById('stars-bg');
+  for (let i = 0; i < 220; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2.5 + 0.5;
+    s.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      --dur:${2+Math.random()*4}s;
+      --op:${0.3+Math.random()*0.7};
+      animation-delay:${Math.random()*4}s;
+    `;
+    bg.appendChild(s);
+  }
+
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(a => a.classList.remove('active'));
+        const active = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { threshold: 0.35 });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
